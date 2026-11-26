@@ -606,9 +606,7 @@ extractVegetation <- function(LASfile, fileFinder, groundMergeCut = 0, ipad = FA
   if(big@header@PHB$`X offset` < 0) big@header@PHB$`X offset` <- 0 # correcting offsets, else cannot write las with negative offset... stupid rules...
   if(big@header@PHB$`Y offset` < 0) big@header@PHB$`Y offset` <- 0
   if(big@header@PHB$`Z offset` < 0) big@header@PHB$`Z offset` <- 0
-  if(clip.radius > 0 && exportClippedLAS){
-    writeLAS(big, paste0(out.path.clip, fileFinder, "_", clip.radius, "m.laz"))
-  }
+  
 
   cat("There were", thMk(big@header@PHB$`Number of point records`), "points found.\n")
   #lidR::plot(big)
@@ -641,7 +639,9 @@ extractVegetation <- function(LASfile, fileFinder, groundMergeCut = 0, ipad = FA
     })
   }
 
-
+  if(clip.radius > 0 && exportClippedLAS){
+    writeLAS(big, paste0(out.path.clip, fileFinder, "_", clip.radius, "m.laz"))
+  }
 
 
   cat("\n")
