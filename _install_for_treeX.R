@@ -18,7 +18,7 @@ is_macos   <- Sys.info()[["sysname"]] == "Darwin"
 
 # --- core dependencies (Depends/Imports of treeX) --------------------------
 core <- c("alphahull", "alphashape3d", "conicfit", "dbscan", "dismo",
-          "doParallel", "dplyr", "foreach", "lidR", "ks", "Metrics",
+          "doParallel", "dplyr", "foreach", "lidR", "lmfor", "ks", "Metrics",
           "Morpho", "plotrix", "plyr", "RANN", "sf", "sp", "spatstat",
           "stringi", "VoxR", "data.table")
 
