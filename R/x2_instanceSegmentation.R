@@ -1257,10 +1257,6 @@ crownFeel <- function(fileFinder, cutWindow = c(-1000, -1000, 2000), ipad = FALS
           searchDistance <- searchDistance + incrementDistance
           despr <- despr + 1
           
-          cat(fileFinder, ": Iteration ", sprintf("%03d", j),
-              " on _", format(Sys.time(), "%a%d. %X"), "_  ", 
-              sep = ""
-          )
           
           # alernaternative with justdown: condition = (despr > despr.max || (searchDistance < 0.05 && !justDown))
           if ((justUp && nrow(blankLAS@data) / pointNumber > 0.05) || despr > despr.max || searchDistance < 0.05) { # this is kind of a border ...| 5cm |.... no jumps
