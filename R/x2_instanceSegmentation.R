@@ -1245,6 +1245,10 @@ crownFeel <- function(fileFinder, cutWindow = c(-1000, -1000, 2000), ipad = FALS
         despr <- 0
         gc() # garbage collection
         seedSet <- outLAS@data
+        cat(fileFinder, ": Iteration ", sprintf("%03d", j),
+            " on _", format(Sys.time(), "%a%d. %X"), "_  ", 
+            sep = ""
+        )
       } else {
         # Setting distance for searching and seed set
 
