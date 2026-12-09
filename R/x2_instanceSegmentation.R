@@ -73,7 +73,7 @@ crownFeel <- function(fileFinder, cutWindow = c(-1000, -1000, 2000), ipad = FALS
                       quantileIntensity = 15, CC_level = 10, CC_numberPoints = 1000, durationMins = 2400, maximumDistance = 0.50,
                       clipHeight = 3, bottomCut = 1, bushPreparation = FALSE, filterSOR = FALSE, 
                       numberIntensity = 0, silent = TRUE, fast = TRUE, plotEvery = 100, mode = "ALLGO",
-                      frame.up = 0.3, frame.down = 0.3, frame.rad = 1.05, # cutting m up and down for start seed, frame.rad factor 1.6xDBH
+                      frame.up = 0.3, frame.down = 0.3, frame.rad = 1.15, # cutting m up and down for start seed, frame.rad factor 1.6xDBH
                       retainPointClouds = TRUE, dirPath = paste0(getwd(), "/")) {
   if (ipad) {
     clipHeight <- 2.2
