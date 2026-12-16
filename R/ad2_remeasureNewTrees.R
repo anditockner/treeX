@@ -87,7 +87,20 @@ remeasureNewTrees <- function(dir_completedInputLists, appendix = "", fileFinder
     
     
     if(nrow(uniqueFiles) != length(fileFinders_existing)){
-      cat("WARNING - not all lists have a set in the directory!\n")
+      cat("WARNING - some plots or lists are missing:\n")
+      if(nrow(uniqueFiles) > length(fileFinders_existing)){
+        # more lists than filefinders
+        cat("Missing fileFinders (no point cloud set detected):")
+        cat(paste(uniqueFiles$fileFinders_list[!is.element(uniqueFiles$fileFinders_list, fileFinders_existing)], collapse = ", "))
+        cat("\n")
+        
+      } else {
+        # more existing fileFinders than lists
+        cat("Missing lists (no completed app file for existing point cloud set:")
+        cat(paste(fileFinders_existing[!is.element(fileFinders_existing, uniqueFiles$fileFinders_list)], collapse = ", "))
+        cat("\n")
+      }
+      
     }
     
     cat("\n\nProcessing now", nrow(uniqueFiles), "fileFinders:\n")
@@ -129,9 +142,12 @@ remeasureNewTrees <- function(dir_completedInputLists, appendix = "", fileFinder
     
     
     cat("\n\n")
-    print(data.frame("fileFinders" = uniqueFiles$fileFinders_list, 
-                     "completedList" = basename(uniqueFiles$listPath)), row.names = F)
-    cat("\n\n")
+    if(nrow(uniqueFiles) < 50){
+      print(data.frame("fileFinder" = uniqueFiles$fileFinders_list, 
+                       "path_to_completedList" = basename(uniqueFiles$listPath)), row.names = F)
+      cat("\n\n")
+    }
+    
     
     {
       #LASfile <- NA
