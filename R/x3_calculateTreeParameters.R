@@ -8,10 +8,6 @@ measureNewDBH <- function(treeLAS, nowMeta, picPath = getwd(),
   library("stats")
   library("treeX")
 
-  if(1==2){
-    threshold_percent = 50
-    threshold_percent_kde = 94
-  }
 
 
 
