@@ -12,7 +12,7 @@ setwd(dirPath)
 LASfile <- list.files(dirPath, pattern = "laz", full.name = T)
 
 # a characteristic name to save all output files
-fileFinder <- "spzaiil"
+fileFinder <- "testSet"
 
 voxelSize <- 20
 # edge length of voxel for crown segmentation
@@ -33,5 +33,4 @@ try(crownFeel(fileFinder, voxelSize = voxelSize, tileClipping = 0,
 try(computeTreeParams(fileFinder,
                       voxelSize = voxelSize,
                       crownParameters = T))
-
 
