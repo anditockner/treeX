@@ -55,10 +55,7 @@ cat("Loading treeX package... ")
 so <- tryCatch(find.package("treeX"),
   error = function(error_condition) {
     cat("(installing from github)")
-    devtools::install_github(
-      "https://github.com/anditockner/treeX",
-      upgrade = "never"
-    )
+    pak::pak("anditockner/treeX")
   }
 )
 library("treeX")
