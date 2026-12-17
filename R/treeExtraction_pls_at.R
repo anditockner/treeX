@@ -18,7 +18,6 @@
 # on macOS/Linux and uses a PSOCK cluster on Windows).
 
 
-
 .onAttach <- function(libname, pkgname) {
   packageStartupMessage(
     sprintf("%s version %s loaded.",
