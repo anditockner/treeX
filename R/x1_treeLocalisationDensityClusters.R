@@ -3006,7 +3006,7 @@ fineCluster <- function(fileFinder, dbhPath, allDBHs = FALSE, nr_cores = 0,
       #plot(circle_points, asp = 1)
       #text(x = circle_points$x, y = circle_points$y, labels = newZ)
       outZ <- round(extract(dtm_z, SpatialPoints(circle_points)) + 1.3, 3)
-      averagedZ <- mean(newZ, na.rm = T)
+      averagedZ <- mean(outZ, na.rm = T)
       if(is.na(averagedZ)){
         radius <- c(1)  # 1 m circle
         n_points <- 36  
@@ -3018,7 +3018,7 @@ fineCluster <- function(fileFinder, dbhPath, allDBHs = FALSE, nr_cores = 0,
         #plot(circle_points, asp = 1)
         #text(x = circle_points$x, y = circle_points$y, labels = newZ)
         outZ <- round(extract(dtm_z, SpatialPoints(circle_points)) + 1.3, 3)
-        averagedZ <- mean(newZ, na.rm = T)
+        averagedZ <- mean(outZ, na.rm = T)
         if(is.na(averagedZ)){
           averagedZ <- -100
         }
