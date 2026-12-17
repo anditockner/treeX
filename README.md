@@ -4,7 +4,7 @@
 **R-package for individual tree extraction from ground-based point clouds.**
 
 The functions in treeX were developed to analyze ground-based LiDAR data (PLS, MLS, TLS) from forest plots. 
-It provides a modular framework for ground removal (including the generation of vertical slices), individual tree detection (via density clustering), instance segmentation (via iterative region-growing), and individual tree measurement (crown features are derived via alpha-hulls). 
+It provides a modular framework with verbose file output for ground removal (including the generation of vertical slices), individual tree detection (via density clustering), instance segmentation (via iterative region-growing), and individual tree measurement (crown features are derived via alpha-hulls). 
 
 Automatically derived parameters for diameter at breast height, tree height and crown basal height were benchmarked with conventional measurements in forest inventory (with a root mean square error of less than 2 cm dbh and 2 m height). See the citation section for more information.  
 
