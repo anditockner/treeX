@@ -200,9 +200,6 @@ remeasureNewTrees <- function(dir_completedInputLists, appendix = "", fileFinder
 
 
 
-
-
-
 calcSensorDist <- function(las, trajPath){
   suppressPackageStartupMessages(library("data.table", character.only = T))
   # ---------- TOTAL TIMER ----------
@@ -213,15 +210,33 @@ calcSensorDist <- function(las, trajPath){
   y <- las@data$Y
   z <- las@data$Z
   t_points <- las@data$gpstime
+  min_t_points <- min(t_points, na.rm = TRUE)
   
   # ---------- LOAD TRAJECTORY ----------
   #cat("traj read + ")
   
-  co <- suppressWarnings(traj <- fread(trajPath, sep = " ", header = TRUE))
+  co <- suppressWarnings(traj <- fread(trajPath, sep = " ", header = "auto"))
   colnames(traj)[1] <- "world_time"
   setnames(traj, make.names(names(traj)))
   
   t_traj <- as.numeric(traj[["world_time"]])
+  min_t_traj <- min(t_traj, na.rm = TRUE)
+  if(min_t_traj != min_t_points){
+    warning(paste0("Trajectory time was forced to begin with laz gps time!\n", 
+                   "Might induce filterDist inacurracies...\n", 
+                   "Regarding traj: ", basename(trajPath)))
+    cat("!!! Trajectory time does not equal laz gps time!\n")
+    cat("Minimum t_traj =", min_t_traj, "and t_points =", min_t_points, "\n")
+    deltaT <- min_t_traj - min_t_points
+    cat("Shifting t_traj to t_points by subtracting", deltaT, "...\n")
+    t_traj <- t_traj - deltaT
+    min_t_traj <- min(t_traj, na.rm = TRUE)
+    if(min_t_traj == min_t_points){
+      cat("Equal starting point of trajectory forced!\n")
+    } else {
+      stop("Error in calculating traj distance - no common starting point!")
+    }
+  }
   x_traj <- as.numeric(traj[["x"]])
   y_traj <- as.numeric(traj[["y"]])
   z_traj <- as.numeric(traj[["z"]])
@@ -240,6 +255,10 @@ calcSensorDist <- function(las, trajPath){
   #cat("match + ")
   
   idx <- findInterval(t_points, t_traj)
+  if(sum(idx == 0)==length(idx)){
+    # traj timestamp doesn't match laz timestamp - move laz timestamp to beginning of traj
+    stop("Error - traj distance still not matching to laz gps time...")
+  }
   
   idx[idx < 1] <- 1
   idx[idx >= length(t_traj)] <- length(t_traj) - 1
@@ -270,16 +289,12 @@ calcSensorDist <- function(las, trajPath){
     type = "ushort"
   )
   
-  
   # ---------- TOTAL END ----------
   t_total_end <- Sys.time()
   
   cat(sprintf("Sensor distance computed in %.2f sec\n", as.numeric(difftime(t_total_end, t_total_start, units = "secs"))))
-  
   return(las)
 }
-
-
 
 
 
@@ -287,6 +302,9 @@ grabDBH_i <- function(seedLAS, nowMeta,
                       filterDIST = 50, filterINT = 50, filterKDE = 94, 
                       circleImagePath = paste0(getwd(), "/circleFits/")){
   
+  # seedLAS 
+  # nowMeta = clustList[i,]
+  # circleImagePath = circleImagePath
   
   if(!dir.exists(circleImagePath)) dir.create(circleImagePath, recursive = T)
   dbhStart <- Sys.time()
@@ -311,7 +329,12 @@ grabDBH_i <- function(seedLAS, nowMeta,
   if(filterDIST < 100){
     # DISTANCE FILTERING
     thresholdDIST <- quantile(clustCloud@data$SensorDistance, filterDIST / 100, na.rm = TRUE) # all above are 5 %
-    clustCloud <- filter_poi(clustCloud, SensorDistance < thresholdDIST)
+    if(thresholdDIST > 0){
+      clustCloud <- filter_poi(clustCloud, SensorDistance < thresholdDIST)
+    } else {
+      cat("!!! SENSOR DISTANCE NOT ACCOUNTED FOR, QUANITLE REPORTED 0! CHECK SENSOR DISTANCE FIELD IN SEEDLAS!\n\n")
+      warning(paste0("Sensor distance not found - setting filterDIST to 100% in stem ", nowId))
+      }
   }
   
   if(filterINT < 100){
@@ -702,12 +725,14 @@ grabDBH <- function(fileFinder,
   
   
   if(2==1){
-    
+    filterDIST = 50
+    filterINT = 70
+    nr_cores = 1
     dirPath <- "D:/Species/awayyyyy/"
-    treeList.path <- "D:/trees.txt"
-    fileFinder <- "KBKI2"
-    regenerateCylinderLAS = T
-    allTrees = F
+    treeList.path <- "Z:/DIGI_LF/Baumfindung/app/_completed_2/116_trees_all_20261217_210350_db.txt"
+    fileFinder <- "116"
+    regenerateCylinderLAS = F
+    allTrees = T
     new.numbers = F
     tileClipping = 3
     
@@ -1422,6 +1447,9 @@ grabDBH <- function(fileFinder,
         filterDIST <- 100
       } else {
         seedLAS <- calcSensorDist(seedLAS, trajPath = traj_path)
+        if(sum(seedLAS@data$SensorDistance == 0) == seedLAS@header$`Number of point records`){
+          warning("Could not perform trajectory distance calculation in set ", fileFinder)
+        }
       }
     }
     cat("Distance filtering per seed is",filterDIST,"%.\n")
