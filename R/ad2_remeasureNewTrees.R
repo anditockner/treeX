@@ -310,13 +310,13 @@ grabDBH_i <- function(seedLAS, nowMeta,
   
   if(filterDIST < 100){
     # DISTANCE FILTERING
-    thresholdDIST <- quantile(clustCloud@data$SensorDistance, filterDIST / 100) # all above are 5 %
+    thresholdDIST <- quantile(clustCloud@data$SensorDistance, filterDIST / 100, na.rm = TRUE) # all above are 5 %
     clustCloud <- filter_poi(clustCloud, SensorDistance < thresholdDIST)
   }
   
   if(filterINT < 100){
     # INTENSITY FILTERING
-    thresholdINT <- quantile(clustCloud@data$Intensity, 1 - filterINT / 100) # all above are 5 %
+    thresholdINT <- quantile(clustCloud@data$Intensity, 1 - filterINT / 100, na.rm = TRUE) # all above are 5 %
     clustCloud <- filter_poi(clustCloud, Intensity > thresholdINT)
     #cat(" ", clustCloud@header@PHB$`Number of point records`, "pts ")
   }
@@ -337,7 +337,7 @@ grabDBH_i <- function(seedLAS, nowMeta,
     
     # KDE filtering for circles density
     #hist(kde_sample$estimate)
-    threshold_kde <- quantile(clustCloud@data$kde, 1 - filterKDE / 100) # all above are 5 %
+    threshold_kde <- quantile(clustCloud@data$kde, 1 - filterKDE / 100, na.rm = TRUE) # all above are 5 %
     clustCloud <- filter_poi(clustCloud, kde > threshold_kde)
   }
   
