@@ -388,6 +388,7 @@ grabDBH_i <- function(seedLAS, nowMeta,
   
   par(mfrow = c(1, 1))
   {
+    library(Cairo)
     CairoPNG(filename = paste0(circleImagePath, nowId, "_circles.png"), width = 1400, height = 800)
     par(mfrow = c(3, 4), oma = c(1,1,4,1))
     circles <- NULL
