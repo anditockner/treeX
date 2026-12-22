@@ -587,7 +587,7 @@ computeTree_i <- function(treeLAS.path,
   
   # cat("Single Tree Measurements in folder\n   ", measurePath,"\n")
   gstart <- Sys.time()
-  
+  library("Cairo")
   #library("plyr")
   
   if(FALSE) # DEBUGGING
@@ -724,7 +724,8 @@ computeTree_i <- function(treeLAS.path,
         
       }
       # Picture of tree from three sides with height measurement
-      png(paste0(crownPathSingles, treeName,".png"), height = 1024, width = 2048, type = "cairo")
+      
+      CairoPNG(paste0(crownPathSingles, treeName,".png"), height = 1024, width = 2048)
       tryCatch(
         {
           par(mfrow=c(1, 3), oma = c(0, 0, 3, 0)+.1, mar = c(5,4,6,2)+0.1)
@@ -985,7 +986,7 @@ computeTree_i <- function(treeLAS.path,
         
         
         
-        png(paste0(crownImagePath,treeName,"_crown_mes.png"), height = 800, width = 1400, type = "cairo")
+        CairoPNG(paste0(crownImagePath,treeName,"_crown_mes.png"), height = 800, width = 1400)
         par(mfrow=c(2,2))
         if(do.Plot){
           plot(tempTree@data$Y, tempTree@data$Z, asp = 1, cex = 0.1)
@@ -1033,8 +1034,8 @@ computeTree_i <- function(treeLAS.path,
         refList <- vector()
         j <- 1
         
-        png(paste0(stemAnalysisPath,"",treeName,"_stem_diameters.png"), 
-            height = 200 * ceiling(length(heightGrip)/20), width = 6000, type = "cairo")
+        CairoPNG(paste0(stemAnalysisPath,"",treeName,"_stem_diameters.png"), 
+            height = 200 * ceiling(length(heightGrip)/20), width = 6000)
         par(mfrow=c(ceiling(length(heightGrip)/20),20), oma = c(0, 0, 3, 0), mar = c(2,2,4,1)+0.1)
         plot(1, type = "n", bty = "n", xlab = "", ylab = "", xaxt = "n", yaxt = "n")
         panelToRow <- function(panel){
@@ -1481,7 +1482,7 @@ computeTree_i <- function(treeLAS.path,
         
         
         {
-          png(paste0(crownImagePath,treeName,"_crown.png"), height = 800, width = 1400, type = "cairo")
+          CairoPNG(paste0(crownImagePath,treeName,"_crown.png"), height = 800, width = 1400)
           par(mfrow=c(2,2))
           if(do.Plot){
             plot(tempTree@data$Y, tempTree@data$Z, asp = 1, cex = 0.1)
@@ -2407,6 +2408,7 @@ computeTreeParams <- function(fileFinder, loopStart = 1, loopEnd = 0, getRAM = F
   if(crownParameters){
     library("rgl")
     library("Rvcg")
+    library("Cairo")
     writeLAZ <- TRUE # else will get an error
   }
   
@@ -2812,7 +2814,7 @@ computeTreeParams <- function(fileFinder, loopStart = 1, loopEnd = 0, getRAM = F
 
                           cat("save ")
                           # Picture of tree from three sides with height measurement
-                          png(paste0(crownPathSingles, treeName,".png"), height = 1024, width = 2048, type = "cairo")
+                          CairoPNG(paste0(crownPathSingles, treeName,".png"), height = 1024, width = 2048)
                           tryCatch(
                             {
                               par(mfrow=c(1, 3), oma = c(0, 0, 3, 0)+.1, mar = c(5,4,6,2)+0.1)
@@ -3026,7 +3028,7 @@ computeTreeParams <- function(fileFinder, loopStart = 1, loopEnd = 0, getRAM = F
                             }
                           }
                           # Picture of tree from three sides with height measurement
-                          png(paste0(crownPathSingles, treeName,".png"), height = 1024, width = 2048, type = "cairo")
+                          CairoPNG(paste0(crownPathSingles, treeName,".png"), height = 1024, width = 2048)
                           tryCatch(
                             {
                               par(mfrow=c(1, 3), oma = c(0, 0, 3, 0)+.1, mar = c(5,4,6,2)+0.1)
