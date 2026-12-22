@@ -17,7 +17,7 @@ is_windows <- .Platform$OS.type == "windows"
 is_macos   <- Sys.info()[["sysname"]] == "Darwin"
 
 # --- core dependencies (Depends/Imports of treeX) --------------------------
-core <- c("alphahull", "alphashape3d", "conicfit", "dbscan", "dismo",
+core <- c("alphahull", "alphashape3d", "conicfit", "Cairo", "dbscan", "dismo",
           "doParallel", "dplyr", "foreach", "lidR", "lmfor", "ks", "Metrics",
           "Morpho", "plotrix", "plyr", "RANN", "recexcavAAR", 
           "sf", "sp", "spatstat",
