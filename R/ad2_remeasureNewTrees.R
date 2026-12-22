@@ -1,3 +1,7 @@
+
+
+
+
 #' 
 #' Runs the function grabDBH( ) for all latest files in one directory
 #' 
@@ -14,6 +18,7 @@ remeasureNewTrees <- function(dir_completedInputLists, appendix = "", fileFinder
   
   {
     
+    suppressPackageStartupMessages(library("Cairo", character.only = T))
     suppressPackageStartupMessages(library("data.table", character.only = T))
     suppressPackageStartupMessages(library("dplyr", character.only = T))
     
@@ -718,7 +723,7 @@ grabDBH <- function(fileFinder,
   library(treeX)
   library(mgcv)
   library(spatstat)
-  
+  library(Cairo)
   library(Morpho)
   library(Rvcg)
   library(rgl)
